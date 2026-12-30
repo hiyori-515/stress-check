@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { notifyNewResponse } from "@/lib/chatwork";
+import { INTAKE_OPEN } from "@/lib/intake";
 import type { Profile } from "@/lib/profile";
 import {
   EMPLOYEE_COUNT_OPTIONS,
@@ -78,6 +79,14 @@ function validate(body: SubmitBody): string | null {
 }
 
 export async function POST(request: Request) {
+  // 受付停止中は、本文を読まず何も保存せずに返す
+  if (!INTAKE_OPEN) {
+    return NextResponse.json(
+      { error: "ただいま新しい回答の受付をお休みしています" },
+      { status: 503 }
+    );
+  }
+
   let body: SubmitBody;
   try {
     body = await request.json();
