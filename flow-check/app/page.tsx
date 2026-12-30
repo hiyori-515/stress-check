@@ -1,6 +1,25 @@
 import Link from "next/link";
+import { INTAKE_OPEN } from "@/lib/intake";
 
 export default function HomePage() {
+  if (!INTAKE_OPEN) {
+    return (
+      <main className="flex-1 flex items-center justify-center px-4 py-12">
+        <div className="max-w-xl w-full text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold text-navy tracking-wide mb-6">
+            Flow Check
+          </h1>
+          <p className="text-lg text-gray-800 leading-relaxed">
+            ただいま準備中です。
+          </p>
+          <p className="text-lg text-gray-800 leading-relaxed">
+            内容の見直しのため、新しい回答の受付をお休みしています。
+          </p>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="flex-1 flex items-center justify-center px-4 py-12">
       <div className="max-w-xl w-full text-center">
